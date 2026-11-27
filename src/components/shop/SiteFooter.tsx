@@ -1,0 +1,127 @@
+import { Link } from "@tanstack/react-router";
+import { Mail, MapPin, Phone, Clock } from "lucide-react";
+import { BRAND, categories, CONTACT_INFO } from "@/data/catalog";
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-24 bg-leaf text-leaf-foreground">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:grid-cols-12 md:px-8">
+        {/* Brand & Address Column */}
+        <div className="md:col-span-5 space-y-4">
+          <p className="font-display text-3xl italic">{BRAND}</p>
+          <p className="text-sm opacity-90 leading-relaxed">{CONTACT_INFO.blurb}</p>
+          
+          <div className="pt-2 space-y-2.5 text-xs opacity-85">
+            <div className="flex items-start gap-2.5">
+              <MapPin className="size-4 shrink-0 mt-0.5 text-turmeric" />
+              <span>{CONTACT_INFO.address}</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Mail className="size-4 shrink-0 text-turmeric" />
+              <a href={`mailto:${CONTACT_INFO.email}`} className="hover:underline">
+                {CONTACT_INFO.email}
+              </a>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Phone className="size-4 shrink-0 text-turmeric" />
+              <a href={`tel:${CONTACT_INFO.phoneRaw}`} className="hover:underline">
+                {CONTACT_INFO.phone}
+              </a>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Clock className="size-4 shrink-0 text-turmeric" />
+              <span>Support: {CONTACT_INFO.hours}</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Shop Column */}
+        <div className="md:col-span-3">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-turmeric">Shop</p>
+          <ul className="space-y-2.5 text-sm">
+            {categories.map((c) => (
+              <li key={c.slug}>
+                <Link to="/collection/$slug" params={{ slug: c.slug }} className="opacity-80 hover:opacity-100 hover:underline">
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link to="/collection/$slug" params={{ slug: "all-products" }} className="opacity-80 hover:opacity-100 hover:underline">
+                All Products
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Policy Column */}
+        <div className="md:col-span-2">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-turmeric">Policy</p>
+          <ul className="space-y-2.5 text-sm">
+            <li>
+              <Link to="/about" className="opacity-80 hover:opacity-100 hover:underline">
+                About Us
+              </Link>
+            </li>
+            <li>
+              <Link to="/policies/$slug" params={{ slug: "privacy" }} className="opacity-80 hover:opacity-100 hover:underline">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/policies/$slug" params={{ slug: "returns" }} className="opacity-80 hover:opacity-100 hover:underline">
+                Return Policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/policies/$slug" params={{ slug: "shipping" }} className="opacity-80 hover:opacity-100 hover:underline">
+                Shipping Policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/policies/$slug" params={{ slug: "terms" }} className="opacity-80 hover:opacity-100 hover:underline">
+                Terms and Conditions
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        {/* Quick Links / Help Column */}
+        <div className="md:col-span-2">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-turmeric">Connect</p>
+          <ul className="space-y-2.5 text-sm">
+            <li>
+              <Link to="/orders" className="opacity-80 hover:opacity-100 hover:underline">
+                Track Order
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="opacity-80 hover:opacity-100 hover:underline">
+                Contact Us
+              </Link>
+            </li>
+            <li>
+              <Link to="/reviews" className="opacity-80 hover:opacity-100 hover:underline">
+                Customer Reviews
+              </Link>
+            </li>
+            <li>
+              <a
+                href={`https://wa.me/${CONTACT_INFO.phoneRaw.replace(/[^0-9]/g, "")}?text=Hi%20JAIN%27S%20PRAKRUTIK%2C%20I%20have%20an%20inquiry.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="opacity-80 hover:opacity-100 hover:underline inline-flex items-center gap-1.5"
+              >
+                <span>WhatsApp Support</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-leaf-foreground/15 py-5 text-center text-xs opacity-70">
+        © {new Date().getFullYear()} {BRAND}. All rights reserved.
+      </div>
+    </footer>
+  );
+}
