@@ -19,7 +19,7 @@ export type EmailSendResult = {
  */
 export function isYahooEmailConfigured(): boolean {
   const email = (process.env.YAHOO_EMAIL || "").trim();
-  const pass = (process.env.YAHOO_APP_PASSWORD || "").trim();
+  const pass = (process.env.YAHOO_APP_PASSWORD || "").replace(/\s+/g, "");
 
   if (!email || !pass) return false;
   if (email.includes("your_email") || email.includes("placeholder")) return false;
@@ -214,7 +214,7 @@ export async function sendOrderConfirmationEmail(order: OrderRecord): Promise<Em
   }
 
   const senderEmail = (process.env.YAHOO_EMAIL || "").trim();
-  const appPassword = (process.env.YAHOO_APP_PASSWORD || "").trim();
+  const appPassword = (process.env.YAHOO_APP_PASSWORD || "").replace(/\s+/g, "");
   const smtpHost = (process.env.SMTP_HOST || "smtp.mail.yahoo.com").trim();
   const smtpPort = Number(process.env.SMTP_PORT || "465");
 
