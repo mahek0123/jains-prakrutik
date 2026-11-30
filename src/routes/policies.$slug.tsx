@@ -24,12 +24,12 @@ function PolicyPage() {
   const { slug } = Route.useLoaderData();
   const p = policies[slug]!;
   return (
-    <article className="mx-auto max-w-4xl px-4 py-16 md:px-8">
+    <article className="mx-auto max-w-4xl px-4 py-10 sm:py-16 md:px-8">
       <nav className="mb-6 text-xs text-muted-foreground">
         <Link to="/" className="hover:text-primary">Home</Link> /{" "}
         <span className="text-foreground">{p.title}</span>
       </nav>
-      <h1 className="font-display text-4xl md:text-5xl">{p.title}</h1>
+      <h1 className="font-display text-3xl sm:text-4xl md:text-5xl">{p.title}</h1>
       {p.subtitle && (
         <p className="mt-2 text-base text-primary font-medium">{p.subtitle}</p>
       )}

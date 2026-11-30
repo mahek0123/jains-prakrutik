@@ -20,7 +20,7 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
-const field = "w-full rounded-lg border bg-card px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-ring transition";
+const field = "w-full rounded-lg border bg-card px-4 py-3 text-base sm:text-sm outline-none focus:ring-2 focus:ring-ring transition";
 
 function ContactPage() {
   const [response, setResponse] = useState<{ ticketId: string; message: string } | null>(null);

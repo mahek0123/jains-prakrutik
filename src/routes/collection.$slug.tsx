@@ -73,16 +73,16 @@ function CollectionPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 md:px-8">
-      <h1 className="text-center font-display text-4xl md:text-5xl">{c.title}</h1>
-      {c.blurb && <p className="mx-auto mt-3 max-w-xl text-center text-muted-foreground">{c.blurb}</p>}
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:py-12 md:px-8">
+      <h1 className="text-center font-display text-3xl sm:text-4xl md:text-5xl">{c.title}</h1>
+      {c.blurb && <p className="mx-auto mt-2 sm:mt-3 max-w-xl text-center text-xs sm:text-sm text-muted-foreground leading-relaxed">{c.blurb}</p>}
 
-      {/* Category Pills Navigation */}
-      <div className="mt-8 flex flex-wrap justify-center gap-2">
+      {/* Category Pills Navigation (Horizontal swipe on mobile) */}
+      <div className="mt-6 sm:mt-8 flex overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center gap-2 pb-2 px-1 -mx-4 px-4 sm:mx-0">
         <Link
           to="/collection/$slug"
           params={{ slug: "all-products" }}
-          className="rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition"
+          className="rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition shrink-0 whitespace-nowrap"
           activeProps={{ className: "bg-primary text-primary-foreground border-primary" }}
         >
           All
@@ -92,7 +92,7 @@ function CollectionPage() {
             key={cat.slug}
             to="/collection/$slug"
             params={{ slug: cat.slug }}
-            className="rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition hover:bg-muted"
+            className="rounded-full border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition hover:bg-muted shrink-0 whitespace-nowrap"
             activeProps={{ className: "bg-primary text-primary-foreground border-primary" }}
           >
             {cat.short}
@@ -298,7 +298,7 @@ function CollectionPage() {
           </Button>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 gap-y-8 sm:gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
           {items.map((p) => <ProductCard key={p.slug} product={p} />)}
         </div>
       )}

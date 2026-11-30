@@ -30,12 +30,12 @@ function AboutPage() {
         <div className="absolute inset-0 bg-hero-fade" />
         <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-center px-4 md:px-8">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">About Us</p>
-          <h1 className="mt-3 max-w-2xl font-display text-4xl md:text-6xl">About Jain's Prakrutik</h1>
-          <p className="mt-2 text-sm italic text-muted-foreground tracking-wide">Nature's Purity, Your Wellness.</p>
+          <h1 className="mt-2 sm:mt-3 max-w-2xl font-display text-3xl sm:text-4xl md:text-6xl">About Jain's Prakrutik</h1>
+          <p className="mt-2 text-xs sm:text-sm italic text-muted-foreground tracking-wide">Nature's Purity, Your Wellness.</p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-4 py-16 text-base md:text-lg leading-relaxed text-foreground/90 md:px-8 space-y-6">
+      <section className="mx-auto max-w-4xl px-4 py-10 sm:py-16 text-sm sm:text-base md:text-lg leading-relaxed text-foreground/90 md:px-8 space-y-5 sm:space-y-6">
         <p>
           <strong>Jain's Prakrutik</strong> is your trusted destination for pure, natural wellness products that nourish from within. From cold-pressed oils like almond, coconut, and sesame to wholesome gravies, chutneys, nutritional supplements, and hair care essentials, we bring nature's finest ingredients straight to your home. Every product is crafted with care to support your journey toward holistic health and natural beauty.
         </p>

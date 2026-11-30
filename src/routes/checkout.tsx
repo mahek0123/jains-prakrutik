@@ -43,7 +43,7 @@ export const Route = createFileRoute("/checkout")({
   component: CheckoutPage,
 });
 
-const field = "h-11 w-full rounded-lg border bg-card px-4 text-sm outline-none focus:ring-2 focus:ring-ring transition";
+const field = "h-11 sm:h-12 w-full rounded-lg border bg-card px-4 text-sm outline-none focus:ring-2 focus:ring-ring transition";
 
 function loadRazorpayScript(): Promise<boolean> {
   return new Promise((resolve) => {
@@ -158,9 +158,9 @@ function CheckoutPage() {
     const isPaidOnline = order.paymentMethod.toLowerCase().includes("razorpay") || order.paymentMethod.toLowerCase().includes("online");
 
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <CheckCircle2 className="mx-auto size-16 text-primary animate-in zoom-in" />
-        <h1 className="mt-6 font-display text-4xl">Thank you, {order.customer.name}!</h1>
+      <div className="mx-auto max-w-2xl px-4 py-10 sm:py-16 text-center">
+        <CheckCircle2 className="mx-auto size-14 sm:size-16 text-primary animate-in zoom-in" />
+        <h1 className="mt-4 sm:mt-6 font-display text-2xl sm:text-4xl">Thank you, {order.customer.name}!</h1>
         <p className="mt-3 text-muted-foreground leading-relaxed">
           Your order <b className="text-foreground font-mono">#{order.id}</b> for {formatINR(order.total)} has been successfully confirmed.
           Our team is packing it at our Mumbai facility.
@@ -332,7 +332,7 @@ function CheckoutPage() {
       )}
 
       <form
-        className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1fr_380px] md:px-8"
+        className="mx-auto grid max-w-6xl gap-8 lg:gap-10 px-4 py-8 sm:py-12 lg:grid-cols-[1fr_380px] md:px-8"
         onSubmit={async (e) => {
           e.preventDefault();
           setIsSubmitting(true);
@@ -470,7 +470,7 @@ function CheckoutPage() {
             <span className="font-medium text-foreground">{PROMO_BANNER}</span>
           </div>
 
-          <h1 className="font-display text-4xl">Checkout</h1>
+          <h1 className="font-display text-3xl sm:text-4xl">Checkout</h1>
 
           {/* 1. Contact Information */}
           <h2 className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-primary">1. Contact Information</h2>
@@ -599,7 +599,7 @@ function CheckoutPage() {
         </div>
 
         {/* Order Summary & Coupon Card */}
-        <aside className="h-fit rounded-2xl bg-muted/70 border p-6 space-y-6">
+        <aside className="h-fit rounded-2xl bg-muted/70 border p-5 sm:p-6 space-y-6 lg:sticky lg:top-24">
           <div>
             <h2 className="font-display text-2xl">Order Summary</h2>
             <ul className="mt-4 space-y-3 max-h-64 overflow-y-auto pr-1 divide-y divide-border/60">

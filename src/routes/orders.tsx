@@ -228,12 +228,12 @@ function OrdersPage() {
               className="rounded-2xl border bg-card overflow-hidden shadow-xs transition hover:shadow-soft"
             >
               {/* Header Bar */}
-              <div className="bg-muted/60 p-5 border-b flex flex-wrap items-center justify-between gap-4">
+              <div className="bg-muted/60 p-4 sm:p-5 border-b flex flex-wrap items-center justify-between gap-3 sm:gap-4">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-base font-bold text-foreground">#{ord.id}</span>
+                    <span className="font-mono text-sm sm:text-base font-bold text-foreground">#{ord.id}</span>
                     <span
-                      className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                      className={`text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
                         isCancelled
                           ? "bg-destructive/10 text-destructive border border-destructive/20"
                           : ord.status === "Delivered"
@@ -255,7 +255,7 @@ function OrdersPage() {
                   <p className="text-xs text-muted-foreground">Placed on {new Date(ord.createdAt).toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" })}</p>
                 </div>
 
-                <div className="text-right">
+                <div className="text-left sm:text-right">
                   <span className="text-xs font-medium block">
                     {ord.paymentMethod && (ord.paymentMethod.includes("Razorpay") || ord.paymentMethod.includes("Online")) ? (
                       <span className="text-emerald-700 font-semibold">Paid Online (Razorpay)</span>
@@ -263,17 +263,17 @@ function OrdersPage() {
                       <span className="text-muted-foreground">Total Amount (COD)</span>
                     )}
                   </span>
-                  <span className="text-base font-bold text-foreground">{formatINR(ord.total)}</span>
+                  <span className="text-sm sm:text-base font-bold text-foreground">{formatINR(ord.total)}</span>
                 </div>
               </div>
 
               {/* Progress Stepper Timeline */}
-              <div className="p-6 border-b">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-6">
+              <div className="p-4 sm:p-6 border-b">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-4 sm:mb-6">
                   Shipment Progress
                 </h4>
 
-                <div className="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-border">
+                <div className="relative pl-6 space-y-5 sm:space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-border">
                   {ord.timeline.map((step, idx) => (
                     <div key={idx} className="relative flex items-start gap-3">
                       <div
@@ -300,8 +300,8 @@ function OrdersPage() {
               </div>
 
               {/* Logistics & Delivery Details */}
-              <div className="p-6 grid gap-6 md:grid-cols-2 text-xs sm:text-sm bg-muted/20">
-                <div className="space-y-2">
+              <div className="p-4 sm:p-6 grid gap-4 sm:gap-6 md:grid-cols-2 text-xs sm:text-sm bg-muted/20">
+                <div className="space-y-1.5 sm:space-y-2">
                   <div className="flex items-center gap-2 text-foreground font-semibold">
                     <Truck className="size-4 text-primary" />
                     <span>Courier Information</span>
@@ -311,7 +311,7 @@ function OrdersPage() {
                   <p className="text-muted-foreground">{ord.estimatedDelivery}</p>
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-1.5 sm:space-y-2">
                   <div className="flex items-center gap-2 text-foreground font-semibold">
                     <MapPin className="size-4 text-primary" />
                     <span>Delivery Address</span>
@@ -322,7 +322,7 @@ function OrdersPage() {
               </div>
 
               {/* Items List & Cancel Option */}
-              <div className="p-6 border-t flex flex-wrap items-center justify-between gap-4">
+              <div className="p-4 sm:p-6 border-t flex flex-wrap items-center justify-between gap-3 sm:gap-4">
                 <div className="flex items-center gap-3">
                   <Package className="size-4 text-primary" />
                   <span className="text-xs font-semibold text-foreground">

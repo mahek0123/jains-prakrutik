@@ -89,13 +89,13 @@ function SearchPage() {
               </button>
             )}
           </div>
-          <Button type="submit" variant="hero" className="rounded-full px-6">
+          <Button type="submit" variant="hero" className="rounded-full px-4 sm:px-6 text-xs sm:text-sm">
             Search
           </Button>
         </form>
 
         {/* Popular Search Badges */}
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-xs">
           <span className="text-muted-foreground font-medium flex items-center gap-1">
             <Tag className="size-3" /> Popular:
           </span>
@@ -107,7 +107,7 @@ function SearchPage() {
                 setSearchTerm(tag);
                 handleSearchSubmit(tag);
               }}
-              className="rounded-full border bg-muted/50 px-3 py-1 text-xs text-foreground/80 hover:bg-primary hover:text-primary-foreground transition cursor-pointer"
+              className="rounded-full border bg-muted/50 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs text-foreground/80 hover:bg-primary hover:text-primary-foreground transition cursor-pointer"
             >
               {tag}
             </button>
@@ -116,20 +116,20 @@ function SearchPage() {
       </div>
 
       {/* Results Section */}
-      <div className="mt-14">
+      <div className="mt-12 sm:mt-14">
         {activeTerm ? (
           <div>
-            <div className="flex items-baseline justify-between border-b pb-4">
-              <h2 className="text-xl font-medium">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-4">
+              <h2 className="text-lg sm:text-xl font-medium">
                 Results for <span className="font-semibold text-primary">“{q}”</span>
               </h2>
-              <span className="text-sm text-muted-foreground">
+              <span className="text-xs sm:text-sm text-muted-foreground">
                 {results.length} {results.length === 1 ? "product" : "products"} found
               </span>
             </div>
 
             {results.length > 0 ? (
-              <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 gap-y-8 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4 md:gap-x-6">
                 {results.map((p) => (
                   <ProductCard key={p.slug} product={p} />
                 ))}
@@ -146,7 +146,7 @@ function SearchPage() {
         ) : (
           <div className="pt-6">
             <h2 className="font-display text-2xl text-center mb-8">Popular Recommendations</h2>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4 gap-y-8 sm:gap-y-10 md:grid-cols-3 lg:grid-cols-4 md:gap-x-6">
               {products.filter((p) => p.bestSeller).slice(0, 4).map((p) => (
                 <ProductCard key={p.slug} product={p} />
               ))}

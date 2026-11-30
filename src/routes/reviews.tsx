@@ -37,8 +37,8 @@ function ReviewsPage() {
     <div className="mx-auto max-w-6xl px-4 py-12 md:px-8">
       <div className="text-center max-w-2xl mx-auto space-y-4">
         <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">Customer Testimonials</p>
-        <h1 className="font-display text-4xl md:text-5xl">From our customers</h1>
-        <p className="text-muted-foreground text-sm leading-relaxed">
+        <h1 className="font-display text-3xl sm:text-4xl md:text-5xl">From our customers</h1>
+        <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
           Real feedback from families across India who bring our slow-crafted bilona ghee, ghani-pressed oils, and ayurvedic remedies into their homes.
         </p>
         <div className="pt-2">

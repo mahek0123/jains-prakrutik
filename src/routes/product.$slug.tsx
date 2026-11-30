@@ -101,7 +101,7 @@ function ProductPage() {
       : defaultDescriptionPoints;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 md:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 md:px-8 pb-20 md:pb-8">
       {/* Breadcrumb Navigation */}
       <nav className="mb-6 text-xs text-muted-foreground">
         <Link to="/" className="hover:text-primary">Home</Link> /{" "}
@@ -109,20 +109,20 @@ function ProductPage() {
         <span className="text-foreground">{p.name}</span>
       </nav>
 
-      <div className="grid gap-10 md:grid-cols-2" key={p.slug}>
+      <div className="grid gap-8 lg:gap-12 md:grid-cols-2" key={p.slug}>
         {/* Product Images Gallery */}
         <div>
           <div className="aspect-square overflow-hidden rounded-2xl bg-muted border">
             <img src={p.images[img] ?? p.images[0]} alt={p.name} className="size-full object-cover" />
           </div>
           {p.images.length > 1 && (
-            <div className="mt-3 flex gap-3">
+            <div className="mt-3 flex gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-1">
               {p.images.map((src, i) => (
                 <button
                   key={i}
                   onClick={() => setImg(i)}
                   aria-label={`Image ${i + 1}`}
-                  className={`size-20 overflow-hidden rounded-lg border-2 transition ${
+                  className={`size-16 sm:size-20 shrink-0 overflow-hidden rounded-lg border-2 transition cursor-pointer ${
                     i === img ? "border-primary" : "border-transparent opacity-70 hover:opacity-100"
                   }`}
                 >
@@ -135,13 +135,13 @@ function ProductPage() {
 
         {/* Product Details & Actions */}
         <div className="flex flex-col">
-          <h1 className="font-display text-2xl md:text-3xl leading-snug">{p.name}</h1>
+          <h1 className="font-display text-2xl sm:text-3xl leading-snug">{p.name}</h1>
 
           {/* Pricing Row */}
-          <div className="mt-4 flex items-baseline gap-3">
-            <span className="text-3xl font-bold">{formatINR(activePrice)}</span>
-            {off > 0 && <span className="text-lg text-muted-foreground line-through">{formatINR(activeMrp!)}</span>}
-            {off > 0 && <span className="rounded-full bg-sale px-2.5 py-1 text-xs font-bold text-primary-foreground">{off}% OFF</span>}
+          <div className="mt-3 sm:mt-4 flex flex-wrap items-baseline gap-2.5 sm:gap-3">
+            <span className="text-2xl sm:text-3xl font-bold">{formatINR(activePrice)}</span>
+            {off > 0 && <span className="text-base sm:text-lg text-muted-foreground line-through">{formatINR(activeMrp!)}</span>}
+            {off > 0 && <span className="rounded-full bg-sale px-2.5 py-0.5 text-xs font-bold text-primary-foreground">{off}% OFF</span>}
           </div>
 
           {/* Top Promotional Discount Coupon Banner */}
@@ -150,7 +150,7 @@ function ProductPage() {
             role="button"
             tabIndex={0}
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setOffersOpen(true); }}
-            className="mt-4 border border-dashed border-emerald-600 bg-emerald-50/70 hover:bg-emerald-50 text-emerald-800 rounded-lg p-3 text-sm font-medium flex items-center justify-between cursor-pointer transition"
+            className="mt-3 sm:mt-4 border border-dashed border-emerald-600 bg-emerald-50/70 hover:bg-emerald-50 text-emerald-800 rounded-lg p-3 text-xs sm:text-sm font-medium flex items-center justify-between cursor-pointer transition"
           >
             <div className="flex items-center gap-2">
               <Ticket className="size-4 text-emerald-600 shrink-0" />
@@ -167,51 +167,51 @@ function ProductPage() {
 
           {/* Features / Trust Block (Card with 3 columns + bottom delivery bar) */}
           <div className="mt-4 rounded-xl bg-muted/40 border overflow-hidden">
-            <div className="grid grid-cols-3 py-4 px-2 text-center">
-              <div className="flex flex-col items-center justify-center gap-2">
-                <div className="size-10 rounded-full bg-background border flex items-center justify-center shadow-xs">
-                  <span className="text-sm font-bold text-foreground">₹</span>
+            <div className="grid grid-cols-3 py-3 sm:py-4 px-1 sm:px-2 text-center">
+              <div className="flex flex-col items-center justify-center gap-1.5 sm:gap-2">
+                <div className="size-9 sm:size-10 rounded-full bg-background border flex items-center justify-center shadow-xs">
+                  <span className="text-xs sm:text-sm font-bold text-foreground">₹</span>
                 </div>
-                <span className="text-xs font-medium text-foreground">Cash on Delivery</span>
+                <span className="text-[11px] sm:text-xs font-medium text-foreground">Cash on Delivery</span>
               </div>
-              <div className="flex flex-col items-center justify-center gap-2">
-                <div className="size-10 rounded-full bg-background border flex items-center justify-center shadow-xs">
-                  <RotateCcw className="size-4 text-foreground" />
+              <div className="flex flex-col items-center justify-center gap-1.5 sm:gap-2">
+                <div className="size-9 sm:size-10 rounded-full bg-background border flex items-center justify-center shadow-xs">
+                  <RotateCcw className="size-3.5 sm:size-4 text-foreground" />
                 </div>
                 <button
                   onClick={() => setReturnOpen(true)}
-                  className="text-xs font-semibold text-foreground underline hover:text-primary cursor-pointer"
+                  className="text-[11px] sm:text-xs font-semibold text-foreground underline hover:text-primary cursor-pointer"
                 >
                   Easy 5 days return
                 </button>
               </div>
-              <div className="flex flex-col items-center justify-center gap-2">
-                <div className="size-10 rounded-full bg-background border flex items-center justify-center shadow-xs">
-                  <Truck className="size-4 text-foreground" />
+              <div className="flex flex-col items-center justify-center gap-1.5 sm:gap-2">
+                <div className="size-9 sm:size-10 rounded-full bg-background border flex items-center justify-center shadow-xs">
+                  <Truck className="size-3.5 sm:size-4 text-foreground" />
                 </div>
-                <span className="text-xs font-medium text-foreground">Free Delivery</span>
+                <span className="text-[11px] sm:text-xs font-medium text-foreground">Free Delivery</span>
               </div>
             </div>
-            <div className="bg-muted/80 py-2.5 text-center text-xs font-medium text-foreground/80 border-t">
+            <div className="bg-muted/80 py-2 sm:py-2.5 text-center text-[11px] sm:text-xs font-medium text-foreground/80 border-t">
               Get it delivered in {p.deliveryDays ?? "3-6 days"}
             </div>
           </div>
 
           {/* Action Buttons: Add To Bag & Buy Now */}
-          <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-3">
             <Button
               variant="outline"
-              className="h-12 border-primary text-primary hover:bg-primary/5 hover:text-primary font-bold text-sm rounded-lg flex items-center justify-center gap-2 transition"
+              className="h-11 sm:h-12 border-primary text-primary hover:bg-primary/5 hover:text-primary font-bold text-xs sm:text-sm rounded-lg flex items-center justify-center gap-1.5 sm:gap-2 transition active:scale-95 touch-manipulation cursor-pointer"
               onClick={() => {
                 add(p.slug, qty, activeSize, activePrice, activeMrp);
                 toast.success("Added to bag", { description: `${qty} × ${p.name} (${activeSize})` });
               }}
             >
               <span>Add To Bag</span>
-              <ShoppingBag className="size-4.5" />
+              <ShoppingBag className="size-4" />
             </Button>
             <Button
-              className="h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm rounded-lg transition shadow-xs"
+              className="h-11 sm:h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs sm:text-sm rounded-lg transition shadow-xs active:scale-95 touch-manipulation cursor-pointer"
               onClick={() => {
                 add(p.slug, qty, activeSize, activePrice, activeMrp);
                 navigate({ to: "/checkout" });
@@ -222,14 +222,14 @@ function ProductPage() {
           </div>
 
           {/* Size Selector Box */}
-          <div className="mt-6 rounded-xl border bg-card p-4 sm:p-5">
-            <h3 className="font-bold text-sm text-foreground mb-3">Size</h3>
-            <div className="flex flex-wrap gap-2.5">
+          <div className="mt-5 sm:mt-6 rounded-xl border bg-card p-4 sm:p-5">
+            <h3 className="font-bold text-xs sm:text-sm text-foreground mb-2.5 sm:mb-3">Size</h3>
+            <div className="flex flex-wrap gap-2 sm:gap-2.5">
               {variants.map((v) => (
                 <button
                   key={v.size}
                   onClick={() => setSelectedVariant(v)}
-                  className={`w-full sm:w-auto min-w-32 px-5 py-2.5 rounded-lg border text-sm font-semibold transition cursor-pointer text-center ${
+                  className={`flex-1 sm:flex-initial sm:w-auto min-w-[100px] sm:min-w-32 px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition cursor-pointer text-center ${
                     selectedVariant.size === v.size
                       ? "border-primary bg-primary/5 text-primary ring-1 ring-primary"
                       : "border-border bg-background text-foreground hover:border-primary/50"
@@ -382,13 +382,45 @@ function ProductPage() {
 
       {/* Related Products */}
       {related.length > 0 && (
-        <section className="mt-24">
-          <h2 className="mb-8 font-display text-3xl">You may also like</h2>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
+        <section className="mt-16 sm:mt-24">
+          <h2 className="mb-6 sm:mb-8 font-display text-2xl sm:text-3xl">You may also like</h2>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 gap-y-8 sm:gap-y-10 md:grid-cols-4 md:gap-x-6">
             {related.map((r) => <ProductCard key={r.slug} product={r} />)}
           </div>
         </section>
       )}
+
+      {/* Mobile Sticky Action Bar */}
+      <div className="fixed bottom-0 inset-x-0 z-30 flex items-center justify-between gap-3 border-t bg-background/95 px-4 py-3 backdrop-blur-md md:hidden shadow-lg">
+        <div className="flex flex-col">
+          <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">Price</span>
+          <span className="text-base font-bold text-foreground leading-none mt-0.5">{formatINR(activePrice)}</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-10 border-primary text-primary hover:bg-primary/5 text-xs font-bold px-3 gap-1.5 rounded-lg active:scale-95 touch-manipulation"
+            onClick={() => {
+              add(p.slug, qty, activeSize, activePrice, activeMrp);
+              toast.success("Added to bag", { description: `${qty} × ${p.name} (${activeSize})` });
+            }}
+          >
+            <ShoppingBag className="size-3.5" />
+            <span>Add</span>
+          </Button>
+          <Button
+            size="sm"
+            className="h-10 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold px-4 rounded-lg active:scale-95 touch-manipulation shadow-xs"
+            onClick={() => {
+              add(p.slug, qty, activeSize, activePrice, activeMrp);
+              navigate({ to: "/checkout" });
+            }}
+          >
+            Buy Now
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

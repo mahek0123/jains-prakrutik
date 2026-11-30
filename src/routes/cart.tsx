@@ -35,41 +35,47 @@ function CartPage() {
     );
   }
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 md:px-8">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-10 md:px-8">
       {/* Promo Notification */}
-      <div className="mb-8 rounded-xl border border-primary/20 bg-secondary/60 p-4 flex items-center gap-3 text-sm">
-        <Tag className="size-5 text-primary shrink-0" />
+      <div className="mb-6 sm:mb-8 rounded-xl border border-primary/20 bg-secondary/60 p-3.5 sm:p-4 flex items-center gap-3 text-xs sm:text-sm">
+        <Tag className="size-4 sm:size-5 text-primary shrink-0" />
         <span className="font-medium text-foreground">{PROMO_BANNER}</span>
       </div>
 
-      <div className="grid gap-10 md:grid-cols-[1fr_360px]">
+      <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:gap-10">
         <div>
           <div className="flex items-baseline justify-between border-b pb-4">
-            <h1 className="font-display text-3xl md:text-4xl">My Bag</h1>
-            <span className="text-sm text-muted-foreground">{totals.count} {totals.count === 1 ? "item" : "items"}</span>
+            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl">My Bag</h1>
+            <span className="text-xs sm:text-sm text-muted-foreground">{totals.count} {totals.count === 1 ? "item" : "items"}</span>
           </div>
 
           <ul className="divide-y">
             {lines.map((l) => (
-              <li key={`${l.slug}-${l.size}`} className="flex gap-4 py-6">
-                <Link to="/product/$slug" params={{ slug: l.slug }} className="size-24 shrink-0 overflow-hidden rounded-xl bg-muted border">
+              <li key={`${l.slug}-${l.size}`} className="flex gap-3 sm:gap-4 py-5 sm:py-6">
+                <Link to="/product/$slug" params={{ slug: l.slug }} className="size-20 sm:size-24 shrink-0 overflow-hidden rounded-xl bg-muted border">
                   <img src={l.image} alt={l.name} className="size-full object-cover" />
                 </Link>
-                <div className="flex flex-1 flex-col">
-                  <Link to="/product/$slug" params={{ slug: l.slug }} className="font-medium hover:text-primary leading-tight">
-                    {l.name}
-                  </Link>
-                  <span className="text-xs text-muted-foreground mt-1 font-medium bg-muted/60 px-2 py-0.5 rounded w-fit">{l.size}</span>
-                  <div className="mt-auto flex items-center justify-between pt-3">
-                    <div className="flex items-center rounded-full border">
-                      <button aria-label="Decrease" className="p-2 cursor-pointer" onClick={() => setQty(l.slug, l.qty - 1, l.size)}><Minus className="size-3.5" /></button>
-                      <span className="w-6 text-center text-sm font-semibold">{l.qty}</span>
-                      <button aria-label="Increase" className="p-2 cursor-pointer" onClick={() => setQty(l.slug, l.qty + 1, l.size)}><Plus className="size-3.5" /></button>
+                <div className="flex flex-1 flex-col justify-between">
+                  <div>
+                    <Link to="/product/$slug" params={{ slug: l.slug }} className="font-medium hover:text-primary leading-snug text-xs sm:text-sm block">
+                      {l.name}
+                    </Link>
+                    <span className="text-[11px] text-muted-foreground mt-1 font-medium bg-muted/70 px-2 py-0.5 rounded inline-block">{l.size}</span>
+                  </div>
+                  <div className="flex items-center justify-between pt-2">
+                    <div className="flex items-center rounded-full border bg-background">
+                      <button aria-label="Decrease" className="size-8 flex items-center justify-center cursor-pointer hover:bg-muted/80 rounded-full transition touch-manipulation" onClick={() => setQty(l.slug, l.qty - 1, l.size)}>
+                        <Minus className="size-3.5" />
+                      </button>
+                      <span className="w-6 text-center text-xs sm:text-sm font-semibold">{l.qty}</span>
+                      <button aria-label="Increase" className="size-8 flex items-center justify-center cursor-pointer hover:bg-muted/80 rounded-full transition touch-manipulation" onClick={() => setQty(l.slug, l.qty + 1, l.size)}>
+                        <Plus className="size-3.5" />
+                      </button>
                     </div>
-                    <span className="font-bold">{formatINR(l.price * l.qty)}</span>
+                    <span className="font-bold text-sm sm:text-base">{formatINR(l.price * l.qty)}</span>
                   </div>
                 </div>
-                <button aria-label={`Remove ${l.name}`} onClick={() => remove(l.slug, l.size)} className="self-start text-muted-foreground hover:text-destructive p-1 cursor-pointer">
+                <button aria-label={`Remove ${l.name}`} onClick={() => remove(l.slug, l.size)} className="self-start text-muted-foreground hover:text-destructive p-1.5 -mr-1 cursor-pointer transition touch-manipulation">
                   <Trash2 className="size-4" />
                 </button>
               </li>
@@ -78,11 +84,11 @@ function CartPage() {
         </div>
 
         <OrderSummary>
-          <Button asChild variant="hero" size="lg" className="mt-6 w-full">
+          <Button asChild variant="hero" size="lg" className="mt-6 w-full shadow-md active:scale-95 transition">
             <Link to="/checkout">Proceed to Checkout</Link>
           </Button>
           
-          <div className="mt-6 space-y-2 border-t pt-4 text-xs text-muted-foreground">
+          <div className="mt-6 space-y-2.5 border-t pt-4 text-xs text-muted-foreground">
             <div className="flex items-center gap-2">
               <Truck className="size-4 text-primary shrink-0" />
               <span>Free Delivery on all orders across India</span>
@@ -99,9 +105,9 @@ function CartPage() {
 
   function OrderSummary({ children }: { children: ReactNode }) {
     return (
-      <aside className="h-fit rounded-2xl bg-muted/70 border p-6">
-        <h2 className="font-display text-2xl">Summary</h2>
-        <dl className="mt-5 space-y-3 text-sm">
+      <aside className="h-fit rounded-2xl bg-muted/70 border p-5 sm:p-6 lg:sticky lg:top-24">
+        <h2 className="font-display text-xl sm:text-2xl">Summary</h2>
+        <dl className="mt-4 sm:mt-5 space-y-3 text-xs sm:text-sm">
           <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd className="font-medium">{formatINR(totals.subtotal)}</dd></div>
           {totals.savings > 0 && (
             <div className="flex justify-between text-primary">
@@ -113,7 +119,7 @@ function CartPage() {
             <dt className="text-muted-foreground">Shipping</dt>
             <dd className="font-medium text-primary">Free</dd>
           </div>
-          <div className="flex justify-between border-t pt-3 text-base font-bold">
+          <div className="flex justify-between border-t pt-3 text-sm sm:text-base font-bold">
             <dt>Total Amount</dt>
             <dd>{formatINR(totals.total)}</dd>
           </div>

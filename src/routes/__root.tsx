@@ -144,13 +144,13 @@ function RootComponent() {
         <Toaster position="bottom-right" />
 
         {/* Floating WhatsApp Support Button */}
-        <aside aria-label="Customer Support" className="fixed bottom-6 right-6 z-40">
+        <aside aria-label="Customer Support" className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40">
           <a
             href={`https://wa.me/${CONTACT_INFO.phoneRaw.replace(/[^0-9]/g, "")}?text=Hi%20JAIN%27S%20PRAKRUTIK%2C%20I%20have%20an%20inquiry.`}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat on WhatsApp"
-            className="group flex items-center gap-2.5 rounded-full bg-[#25D366] px-4 py-3 text-white shadow-lg transition-all hover:bg-[#20ba59] hover:shadow-xl hover:scale-105"
+            className="group flex items-center justify-center gap-2 rounded-full bg-[#25D366] p-3 sm:px-4 sm:py-3 text-white shadow-lg transition-all hover:bg-[#20ba59] hover:shadow-xl hover:scale-105 active:scale-95 touch-manipulation min-h-[44px] min-w-[44px]"
           >
             <MessageCircle className="size-5 fill-white text-[#25D366]" />
             <span className="hidden sm:inline text-xs font-bold tracking-wide">
