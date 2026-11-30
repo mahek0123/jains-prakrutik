@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { products, categories, heroSlides, reviews, getProduct, getCategory, getCollection } from "@/data/catalog";
+import { products, categories, heroSlides, reviews, getProduct, getCategory, getCollection, policies } from "@/data/catalog";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -70,5 +70,40 @@ describe("Scraped Catalog & Media Verification", () => {
     const supplements = getCollection("food-supplements");
     expect(supplements).toBeDefined();
     expect(supplements?.items.length).toBeGreaterThanOrEqual(10);
+  });
+
+  it("should verify all store policy pages exist with comprehensive legal and product-specific terms", () => {
+    const requiredSlugs = [
+      "shipping",
+      "returns",
+      "refund",
+      "privacy",
+      "terms",
+      "payment",
+      "quality",
+      "cancellation",
+      "grievance",
+    ];
+
+    for (const slug of requiredSlugs) {
+      const pol = policies[slug];
+      expect(pol, `Missing policy for slug: ${slug}`).toBeDefined();
+      expect(pol.title).toBeTruthy();
+      expect(pol.subtitle).toBeTruthy();
+      expect(pol.intro).toBeTruthy();
+      expect(pol.sections.length).toBeGreaterThan(0);
+      expect(pol.body.length).toBeGreaterThan(0);
+    }
+
+    // Specific product compliance assertions
+    expect(policies.shipping.intro).toContain("A2 Gir cow ghee");
+    expect(policies.returns.badge).toContain("5 Days");
+    expect(policies.terms.badge).toContain("21520043000048");
+    expect(policies.quality.intro).toContain("PRAKRUTIK");
+    expect(policies.quality.body.some((b) => b.includes("Bilona"))).toBe(true);
+    expect(policies.quality.body.some((b) => b.includes("onion"))).toBe(true);
+    expect(policies.privacy.intro).toContain("Privacy Policy");
+    expect(policies.payment.body.some((b) => b.includes("Razorpay"))).toBe(true);
+    expect(policies.grievance.body.some((b) => b.includes("Consumer Protection"))).toBe(true);
   });
 });

@@ -56,11 +56,31 @@ export function SiteFooter() {
 
         {/* Policy Column */}
         <div className="sm:col-span-1 lg:col-span-2">
-          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-turmeric">Policy</p>
-          <ul className="space-y-2.5 text-xs sm:text-sm">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-turmeric">Policies</p>
+          <ul className="space-y-2 text-xs sm:text-sm">
             <li>
-              <Link to="/about" className="opacity-80 hover:opacity-100 hover:underline block py-0.5">
-                About Us
+              <Link to="/policies/$slug" params={{ slug: "shipping" }} className="opacity-80 hover:opacity-100 hover:underline block py-0.5">
+                Shipping & Delivery
+              </Link>
+            </li>
+            <li>
+              <Link to="/policies/$slug" params={{ slug: "returns" }} className="opacity-80 hover:opacity-100 hover:underline block py-0.5">
+                Return & Refund Policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/policies/$slug" params={{ slug: "cancellation" }} className="opacity-80 hover:opacity-100 hover:underline block py-0.5">
+                Cancellation Policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/policies/$slug" params={{ slug: "payment" }} className="opacity-80 hover:opacity-100 hover:underline block py-0.5">
+                Payment & Billing
+              </Link>
+            </li>
+            <li>
+              <Link to="/policies/$slug" params={{ slug: "quality" }} className="opacity-80 hover:opacity-100 hover:underline block py-0.5">
+                Quality & Jain Guarantee
               </Link>
             </li>
             <li>
@@ -69,18 +89,13 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link to="/policies/$slug" params={{ slug: "returns" }} className="opacity-80 hover:opacity-100 hover:underline block py-0.5">
-                Return Policy
-              </Link>
-            </li>
-            <li>
-              <Link to="/policies/$slug" params={{ slug: "shipping" }} className="opacity-80 hover:opacity-100 hover:underline block py-0.5">
-                Shipping Policy
-              </Link>
-            </li>
-            <li>
               <Link to="/policies/$slug" params={{ slug: "terms" }} className="opacity-80 hover:opacity-100 hover:underline block py-0.5">
-                Terms and Conditions
+                Terms of Service
+              </Link>
+            </li>
+            <li>
+              <Link to="/policies/$slug" params={{ slug: "grievance" }} className="opacity-80 hover:opacity-100 hover:underline block py-0.5">
+                Grievance Redressal
               </Link>
             </li>
           </ul>
@@ -89,7 +104,12 @@ export function SiteFooter() {
         {/* Quick Links / Help Column */}
         <div className="sm:col-span-2 lg:col-span-2">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-turmeric">Connect</p>
-          <ul className="space-y-2.5 text-xs sm:text-sm">
+          <ul className="space-y-2 text-xs sm:text-sm">
+            <li>
+              <Link to="/about" className="opacity-80 hover:opacity-100 hover:underline block py-0.5">
+                About Us
+              </Link>
+            </li>
             <li>
               <Link to="/orders" className="opacity-80 hover:opacity-100 hover:underline block py-0.5">
                 Track Order

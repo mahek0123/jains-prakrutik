@@ -369,10 +369,20 @@ function ProductPage() {
               Returns and exchanges are applicable within 5 days of delivery for damaged, leaked, or incorrect items.
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-xs text-muted-foreground">
-              <li>Item must be unused and unwashed for hygiene reasons.</li>
-              <li>Original product packaging and seals must be intact.</li>
+              <li>Consumable foods & cosmetic serums must have seals intact for non-defective returns.</li>
+              <li>Free replacement or 100% refund for transit damages or leakage.</li>
               <li>Simply reach out via WhatsApp at +91-9322222251 or email brightsteelmumbai@yahoo.com with your Order ID and photo.</li>
             </ul>
+            <div className="pt-1 text-center">
+              <Link
+                to="/policies/$slug"
+                params={{ slug: "returns" }}
+                onClick={() => setReturnOpen(false)}
+                className="text-xs font-semibold text-primary underline hover:text-primary/80"
+              >
+                Read Complete Return & Refund Policy →
+              </Link>
+            </div>
           </div>
           <Button onClick={() => setReturnOpen(false)} variant="hero" className="w-full mt-2">
             Close

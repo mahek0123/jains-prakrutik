@@ -2640,41 +2640,455 @@ export const products: Product[] = [
 
 export const reviews: Review[] = [];
 
-export const policies = {
+export interface PolicySection {
+  heading: string;
+  content: string[];
+  list?: string[];
+}
+
+export interface PolicyDocument {
+  slug: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  lastUpdated: string;
+  badge?: string;
+  intro: string;
+  sections: PolicySection[];
+  body: string[];
+}
+
+export const policies: Record<string, PolicyDocument> = {
   shipping: {
-    title: "Shipping Policy",
+    slug: "shipping",
+    title: "Shipping & Delivery Policy",
+    subtitle: "Safe, temperature-conscious nationwide dispatch for our pure ghee, cold-pressed oils & wellness goods.",
+    category: "Shipping & Delivery",
+    lastUpdated: "November 2026",
+    badge: "Free Express Delivery",
+    intro: "At JAIN'S PRAKRUTIK, we take immense pride in ensuring that our traditionally crafted A2 Gir cow ghee, cold-pressed oils, wild sea buckthorn serums, and Jain kitchen delicacies reach your doorstep in their freshest, most pristine state. Every package is packed with protective, eco-conscious materials from our central fulfillment hub in Mumbai.",
     sections: [
-      "Orders are dispatched within 24 to 48 working hours from our Mumbai fulfillment hub.",
-      "Standard delivery takes 3 to 6 business days depending on delivery location.",
-      "Free express shipping is applied on all orders.",
-      "Live tracking links are shared via SMS and WhatsApp as soon as your shipment departs.",
+      {
+        heading: "1. Order Processing & Dispatch Timelines",
+        content: [
+          "All orders placed on our website are dispatched within 24 to 48 working hours from our Mumbai facility.",
+          "Orders received on Sundays or national gazetted holidays are processed with priority on the immediate following business day.",
+          "Our products—including glass-jar Bilona ghee and pure essential wellness oils—undergo a dual-stage quality seal inspection before leaving our dispatch counter."
+        ],
+        list: [
+          "Mumbai & MMR Region: Dispatched same-day or within 24 hours.",
+          "Rest of Maharashtra, Gujarat & Western India: 2 to 3 business days.",
+          "Metro Cities (Delhi NCR, Bengaluru, Chennai, Hyderabad, Kolkata): 3 to 4 business days.",
+          "Tier 2 & Tier 3 Cities / Interior Districts: 4 to 6 business days.",
+          "Northeast, Jammu & Kashmir, and Special Remote Pincodes: 5 to 7 business days via India Post Speed Post."
+        ]
+      },
+      {
+        heading: "2. Zero Shipping Charges Nationwide",
+        content: [
+          "We offer 100% Free Shipping on all orders across India, irrespective of the order total or product weight. There are no hidden handling fees, fuel surcharges, or minimum cart thresholds."
+        ]
+      },
+      {
+        heading: "3. Trusted Courier Partners & Real-Time Tracking",
+        content: [
+          "We partner exclusively with top-tier logistics providers including Delhivery Express, BlueDart, DTDC, and India Post Speed Post.",
+          "The moment your order leaves our facility, a live tracking Air Waybill (AWB) number and direct courier tracking link are automatically generated.",
+          "You will receive an instant itemized invoice receipt and tracking link via your registered email address (dispatched through our secure Yahoo Mail gateway) as well as WhatsApp SMS notifications."
+        ]
+      },
+      {
+        heading: "4. Leak-Proof & Breakage-Free Packaging",
+        content: [
+          "Consumable oils and pure A2 cow ghee require special handling. We use heavy-gauge corrugated boxes, reinforced tamper-evident tapes, inner cushion moulds, and airtight induction seals to guarantee zero leakage during transit.",
+          "Our cosmetic face serums and glass-dropper bottles are encased in thick shock-absorbent sleeves to prevent any transit breakage."
+        ]
+      },
+      {
+        heading: "5. Transit Damage Guarantee",
+        content: [
+          "In the extremely rare event that your package is received in a damaged, leaked, or broken condition, do not worry. JAIN'S PRAKRUTIK provides an unconditional Free Immediate Doorstep Replacement.",
+          "Simply send us a quick photograph or video of the parcel on WhatsApp at +91 9322222251 or email brightsteelmumbai@yahoo.com within 5 days of delivery."
+        ]
+      }
     ],
+    body: [
+      "All orders placed on JAIN'S PRAKRUTIK are processed and dispatched within 24 to 48 working hours from our Mumbai hub.",
+      "We provide 100% Free Shipping on every order across all 28 states and union territories of India, with zero minimum cart requirements.",
+      "Typical transit delivery times range from 2 to 4 business days for metro locations and 3 to 6 business days for the rest of India.",
+      "We partner with premier courier networks such as Delhivery, BlueDart, DTDC, and India Post, providing automated live SMS and Yahoo email tracking receipts.",
+      "All fragile items, including glass jars of A2 Gir cow ghee and cold-pressed oils, are packaged in multi-layer shockproof materials with full transit breakage protection."
+    ]
   },
-  refund: {
-    title: "Return & Refund Policy",
+
+  returns: {
+    slug: "returns",
+    title: "Return, Replacement & Refund Policy",
+    subtitle: "5-Day Hassle-Free Return Guarantee for damaged, leaked, wrong, or defective wellness products.",
+    category: "Returns & Refunds",
+    lastUpdated: "November 2026",
+    badge: "5 Days Return Guarantee",
+    intro: "Your satisfaction and health are our highest priorities. Because our products consist of pure edible foods (A2 Bilona Ghee, Wood-Pressed Oils, Gravy Premixes) and Ayurvedic wellness formulations (Sea Buckthorn Serums, Nasya Drops), we maintain strict hygiene and FSSAI standards while ensuring customer protection for any genuine transit or quality concern.",
     sections: [
-      "We accept returns within 7 days of delivery for damaged, leaked, or wrong items.",
-      "To initiate a return or replacement, WhatsApp us at +91 9322222251 with photo or video proof.",
-      "Approved refunds are credited within 5 to 7 working days to the original payment method.",
+      {
+        heading: "1. 5-Day Easy Return & Replacement Window",
+        content: [
+          "We offer a 5-day return and exchange window starting from the exact date of package delivery.",
+          "If your package arrives in a damaged condition, contains a leaked container, has a broken seal, is past its shelf life, or contains an incorrect item, you are entitled to a 100% free doorstep replacement or a full refund."
+        ]
+      },
+      {
+        heading: "2. Hygiene & FSSAI Safety Guidelines",
+        content: [
+          "In accordance with Food Safety & Standards Authority of India (FSSAI) hygiene directives for consumable items:",
+          "Edible oils, cow ghee, premix gravies, herbal capsules, and topical cosmetic serums cannot be accepted for return if the original outer seal has been broken, opened, or partially consumed, unless the product itself is spoiled or defective upon initial unboxing.",
+          "All return requests must include the original product packaging, labels, and outer carton intact."
+        ]
+      },
+      {
+        heading: "3. Effortless 1-Step Return Initiation",
+        content: [
+          "No complicated paperwork or return forms required. To initiate a return or replacement:"
+        ],
+        list: [
+          "WhatsApp us at +91 9322222251 or email brightsteelmumbai@yahoo.com.",
+          "State your Order ID (e.g. JP-XXXXX) along with a brief photo or short unboxing video showing the damaged or leaked item.",
+          "Our support team will verify your request within 2 to 4 working hours and immediately initiate a reverse pickup or courier a brand-new replacement parcel."
+        ]
+      },
+      {
+        heading: "4. Reverse Pickup & Shipping",
+        content: [
+          "We schedule a free reverse pickup from your doorstep via Delhivery or BlueDart.",
+          "You do not have to bear any return shipping costs for valid damaged, defective, or incorrect items."
+        ]
+      },
+      {
+        heading: "5. Fast Refund Timelines & Settlement",
+        content: [
+          "Online Payments (Razorpay): Refunds are credited directly back to your original source account (UPI, Credit/Debit Card, NetBanking, or Wallet) within 5 to 7 business days from approval.",
+          "Cash on Delivery (COD): For COD orders, our team will request your preferred UPI ID or Bank NEFT account details, and the refund will be credited within 24 to 48 hours of verification.",
+          "Zero cancellation or restocking deductions are applied."
+        ]
+      }
     ],
+    body: [
+      "JAIN'S PRAKRUTIK provides an easy 5-day return and replacement window for any product that arrives damaged, leaked, defective, or incorrect.",
+      "Due to FSSAI food hygiene regulations, consumable food items (A2 Ghee, Pressed Oils, Gravy Premixes) and personal care serums must remain unopened with intact seals for non-defective returns.",
+      "To initiate a return, simply contact us via WhatsApp at +91 9322222251 or email brightsteelmumbai@yahoo.com with your Order ID and photo/video proof.",
+      "We arrange free reverse doorstep pickups through our courier partners with zero shipping charges to the customer.",
+      "Refunds for online orders are processed via Razorpay within 5–7 working days; COD refunds are transferred directly via UPI or NEFT within 24–48 hours."
+    ]
   },
+
   privacy: {
-    title: "Privacy Policy",
+    slug: "privacy",
+    title: "Privacy & Data Protection Policy",
+    subtitle: "Compliant with the Digital Personal Data Protection Act (DPDP Act, 2023) and IT Act, 2000.",
+    category: "Legal & Privacy",
+    lastUpdated: "November 2026",
+    badge: "256-Bit SSL Encrypted",
+    intro: "JAIN'S PRAKRUTIK respects your privacy and is deeply committed to safeguarding your personal information. This Privacy Policy details how we collect, store, handle, and protect your information when you browse our website, purchase our natural health products, and interact with our customer services.",
     sections: [
-      "We collect customer shipping details, email, and phone exclusively to fulfill orders and provide updates.",
-      "We do not sell, rent, or trade your personal data with third-party advertising networks.",
-      "All online payments are securely processed through encrypted SSL gateways.",
+      {
+        heading: "1. Information We Collect",
+        content: [
+          "We collect only the essential personal details required to accurately fulfill your orders, provide delivery updates, and issue tax invoice receipts:"
+        ],
+        list: [
+          "Contact details: Full Name, 10-digit mobile phone number, and email address.",
+          "Delivery details: Complete shipping address, landmark, city, state, and 6-digit postal PIN code.",
+          "Order history: Purchased item titles, quantities, sizes, billing amount, and courier tracking numbers.",
+          "Technical logs: IP address, device browser type, and anonymous session identifiers used for fraud prevention."
+        ]
+      },
+      {
+        heading: "2. Zero Third-Party Data Selling",
+        content: [
+          "We hold a strict ethical standard: We DO NOT sell, rent, lease, trade, or disclose your personal information or contact details to third-party telemarketers, data brokers, or advertising networks under any circumstances.",
+          "Your information is accessible only to authorized fulfillment staff, our automated Yahoo Mail transactional receipt engine, and our contracted logistics partners (Delhivery, BlueDart) strictly for delivering your parcels."
+        ]
+      },
+      {
+        heading: "3. Payment Security & Encryption Standards",
+        content: [
+          "All online financial transactions are processed securely through Razorpay, India's leading payment gateway certified under PCI-DSS Level 1 compliance.",
+          "Our entire website is encrypted with 256-bit Secure Sockets Layer (SSL) certificates.",
+          "JAIN'S PRAKRUTIK NEVER stores, handles, or accesses your sensitive payment credentials, such as Card CVV, ATM PIN, UPI MPIN, or NetBanking passwords."
+        ]
+      },
+      {
+        heading: "4. Transactional Communications",
+        content: [
+          "When you place an order, we send itemized tax invoice receipts and delivery tracking updates directly to your provided email address via our Yahoo Mail SMTP relay and WhatsApp notifications.",
+          "We do not spam you with unsolicited promotional calls. You may opt out of non-essential marketing emails at any time by clicking the unsubscribe link."
+        ]
+      },
+      {
+        heading: "5. Your Rights Under DPDP Act 2023",
+        content: [
+          "You possess the right to review, update, correct, or request the deletion of your personal account data stored in our records.",
+          "To request a copy of your stored records or request complete deletion of your customer profile, email our Privacy Officer at brightsteelmumbai@yahoo.com."
+        ]
+      }
     ],
+    body: [
+      "We collect customer shipping addresses, phone numbers, and email addresses exclusively to fulfill orders and provide live tracking.",
+      "We strictly do not sell, rent, or trade your personal data to third-party advertising companies or marketing agencies.",
+      "Online payments are processed securely through Razorpay's PCI-DSS compliant, 256-bit SSL encrypted infrastructure.",
+      "We never store sensitive financial data such as credit card CVVs, net banking credentials, or UPI PINs.",
+      "You have full rights to request access, correction, or deletion of your customer data in accordance with the Digital Personal Data Protection Act (DPDP Act, 2023)."
+    ]
   },
+
   terms: {
-    title: "Terms of Service",
+    slug: "terms",
+    title: "Terms & Conditions of Service",
+    subtitle: "Governing terms for purchasing natural products, bilona ghee, oils, and ayurvedic formulations.",
+    category: "Legal & Privacy",
+    lastUpdated: "November 2026",
+    badge: "FSSAI Lic. 21520043000048",
+    intro: "Welcome to JAIN'S PRAKRUTIK. By browsing this website, accessing our digital catalog, or placing an order for our natural products, you agree to comply with and be bound by the following terms, conditions, and disclaimers. Please review them carefully prior to purchasing.",
     sections: [
-      "JAIN'S PRAKRUTIK operates this online portal for direct-to-consumer health and natural foods.",
-      "All products are manufactured under strict FSSAI guidelines.",
-      "Prices and product availability are subject to change without prior notice.",
+      {
+        heading: "1. Brand Identity & Operating Entity",
+        content: [
+          "This website is owned and operated by JAIN'S PRAKRUTIK, located at Shop No. 4, Ground Floor, Near Jain Temple, Mumbai, Maharashtra 400002, India.",
+          "We manufacture, package, and distribute pure food products, cold-pressed oils, and herbal wellness supplements under strict adherence to Food Safety and Standards Authority of India (FSSAI License No: 21520043000048)."
+        ]
+      },
+      {
+        heading: "2. Authenticity & Natural Variation Disclaimer",
+        content: [
+          "Our products are made using authentic, traditional, small-batch methods without artificial stabilizers, chemical bleaching, synthetic dyes, or preservatives.",
+          "Because our A2 Gir Cow Ghee is curd-cultured and churned via the Vedic Bilona method, natural seasonal variations in color, aroma, and grain texture (danedaar consistency) may occur depending on the cows' seasonal fodder.",
+          "Similarly, our wood-pressed oils are unrefined and unbleached; minor natural sedimentation at the bottom of the bottle is normal and confirms the purity of unadulterated cold-pressed extraction."
+        ]
+      },
+      {
+        heading: "3. Health & Wellness Information Disclaimer",
+        content: [
+          "All descriptions, benefits, and traditional folklore regarding Sea Buckthorn, Moringa, Nasya herbal drops, or Wood-Pressed Oils provided on this website are for educational and informational purposes only.",
+          "Our dietary supplements and herbal wellness oils are not intended to substitute professional medical advice, diagnosis, or clinical treatment. Pregnant or nursing mothers and individuals with known medical conditions should consult a certified physician before starting any new herbal routine."
+        ]
+      },
+      {
+        heading: "4. Pricing, Accuracy & Order Acceptance",
+        content: [
+          "All prices listed on our portal are in Indian Rupees (INR) and are inclusive of all applicable Goods & Services Tax (GST).",
+          "While we strive for absolute accuracy, in the event of an inadvertent typographical error or system pricing anomaly, JAIN'S PRAKRUTIK reserves the right to cancel or rectify orders placed under the incorrect rate, with immediate 100% refund of any amount charged."
+        ]
+      },
+      {
+        heading: "5. Intellectual Property & Governing Law",
+        content: [
+          "All trademarks, logos, photography, typography, text, and catalog descriptions featured on this website are the proprietary intellectual property of JAIN'S PRAKRUTIK.",
+          "Any dispute, claim, or controversy arising out of or relating to your use of this service shall be governed by the laws of India and subject to the exclusive jurisdiction of the competent courts of Mumbai, Maharashtra."
+        ]
+      }
     ],
+    body: [
+      "JAIN'S PRAKRUTIK operates this online portal for direct-to-consumer natural foods, pure cow ghee, and wellness products under FSSAI License No: 21520043000048.",
+      "Due to the authentic, traditional cold-pressed and bilona churning methods without artificial additives, natural seasonal variations in color, aroma, and grain texture may occur.",
+      "All health and herbal descriptions are for informational wellness purposes only and do not constitute clinical medical advice.",
+      "All product prices are quoted in Indian Rupees (INR) inclusive of GST, with transparent checkout totals.",
+      "Transactions and use of this website are governed by the laws of India, under the exclusive jurisdiction of Mumbai courts."
+    ]
   },
+
+  payment: {
+    slug: "payment",
+    title: "Payment & Billing Policy",
+    subtitle: "Transparent pricing, zero hidden fees, and bank-grade SSL encrypted checkout options.",
+    category: "Legal & Privacy",
+    lastUpdated: "November 2026",
+    badge: "PCI-DSS Level 1 Secure",
+    intro: "We offer seamless, secure, and diverse payment options to ensure a smooth shopping experience for every customer. Whether you prefer digital UPI payments or Cash on Delivery, all transactions are protected by industry-standard security protocols.",
+    sections: [
+      {
+        heading: "1. Accepted Payment Methods",
+        content: [
+          "We accept a wide array of digital and cash payment options across India:"
+        ],
+        list: [
+          "UPI (Unified Payments Interface): Google Pay, PhonePe, Paytm, BHIM, CRED, Amazon Pay, and all BHIM UPI apps.",
+          "Credit & Debit Cards: Visa, MasterCard, RuPay, Maestro, and American Express issued by all major domestic and international banks.",
+          "Net Banking: Direct digital account transfers supported across 50+ leading Indian banks.",
+          "Mobile & Digital Wallets: Paytm Wallet, PhonePe Wallet, MobiKwik, and Freecharge.",
+          "Cash on Delivery (COD): Pay in cash at your doorstep when your express parcel arrives."
+        ]
+      },
+      {
+        heading: "2. Zero Surcharges & Inclusive Tax Pricing",
+        content: [
+          "Every product price shown on JAIN'S PRAKRUTIK is 100% all-inclusive.",
+          "We do not charge any additional convenience fees, payment gateway handling charges, or packaging surcharges at checkout."
+        ]
+      },
+      {
+        heading: "3. Automated Email Invoice Receipts",
+        content: [
+          "As soon as your online payment or COD order is confirmed, our automated billing engine dispatches an itemized tax invoice receipt to your email address from our official Yahoo Mail account (brightsteelmumbai@yahoo.com).",
+          "You can also print an official tax invoice receipt anytime directly from your order confirmation screen or via the Track Order portal."
+        ]
+      },
+      {
+        heading: "4. Failed Transactions & Auto-Reversals",
+        content: [
+          "If money is debited from your bank account or UPI handle during a temporary network interruption but your order is not generated, do not worry.",
+          "Our payment partner Razorpay initiates an automated reconciliation. The full amount is automatically credited back to your original bank account within 24 to 48 banking hours without requiring manual intervention."
+        ]
+      }
+    ],
+    body: [
+      "We support all major payment modes including UPI (GPay, PhonePe, Paytm), Credit & Debit cards, NetBanking, digital wallets, and Cash on Delivery (COD).",
+      "All product prices are inclusive of GST taxes with zero hidden processing charges or checkout surcharges.",
+      "An official itemized invoice receipt is automatically sent to your provided email address via our Yahoo Mail gateway immediately after order placement.",
+      "In the event of a dropped payment transaction, Razorpay's auto-reversal guarantees funds are returned to your source account within 24–48 banking hours."
+    ]
+  },
+
+  quality: {
+    slug: "quality",
+    title: "Quality, Purity & Jain Compliance Guarantee",
+    subtitle: "Vedic Bilona Churning, Wooden Ghani Extraction, FSSAI Standards & 100% No Onion, No Garlic.",
+    category: "Quality & Compliance",
+    lastUpdated: "November 2026",
+    badge: "100% Pure & Jain Compliant",
+    intro: "The name 'PRAKRUTIK' translates to that which is natural, unadulterated, and true to the Earth. JAIN'S PRAKRUTIK was founded on the uncompromising principle that daily food and self-care essentials must nourish your body without chemicals, preservatives, synthetic additives, or violence.",
+    sections: [
+      {
+        heading: "1. Authentic Vedic A2 Gir Cow Bilona Ghee",
+        content: [
+          "Our Gir Cow Ghee is prepared strictly following the ancient 5-step Vedic Bilona method:",
+          "Pure A2 milk is boiled slowly, cultured into whole curd in clay pots, churned with two-way wooden bilona churners to yield pure makkhan (butter), and gently melted on low flame to produce aromatic, golden, danedaar ghee.",
+          "Free from artificial essences, colors, animal rennet, palm oil, or adulterants."
+        ]
+      },
+      {
+        heading: "2. Real Wooden Ghani (Kachi Ghani) Pressed Oils",
+        content: [
+          "Unlike commercial refined oils that undergo high-heat refining (above 200°C) with chemical hexane solvents and caustic soda, our oils are extracted in traditional wooden churners (Marachekku / Lakdi Ghani) at ambient room temperature (<45°C).",
+          "This gentle, slow cold-pressing preserves all naturally occurring Vitamin E, Omega fatty acids, antioxidants, and original nutty flavours."
+        ]
+      },
+      {
+        heading: "3. 100% Strictly Jain-Compliant Food Preparation",
+        content: [
+          "We cater lovingly to Jain and satvik households:",
+          "All our ready-to-cook premixes, gravies, chutneys, and snacks are prepared strictly without onion, without garlic, and without any root vegetable adulteration.",
+          "Our production kitchens are 100% pure vegetarian, sanitized, and dedicated solely to satvik, ahimsa-compliant food crafting."
+        ]
+      },
+      {
+        heading: "4. Himalayan Wild Sea Buckthorn Formulations",
+        content: [
+          "Our wild sea buckthorn berries are hand-harvested from high-altitude valleys in the pristine Himalayas (Ladakh and Spiti).",
+          "Rich in rare Omega 7, Vitamin C, and over 190 bioactive nutrients, our cold-processed juices and face serums are free from synthetic parabens, sulfates, and mineral oils."
+        ]
+      },
+      {
+        heading: "5. FSSAI Certified Operations",
+        content: [
+          "Every batch of our product is produced, packaged, and labeled under stringent food safety protocols under Central/State FSSAI License No: 21520043000048."
+        ]
+      }
+    ],
+    body: [
+      "JAIN'S PRAKRUTIK guarantees 100% natural, unadulterated, and preservative-free products across our catalog.",
+      "Our A2 Gir Cow Ghee is made the Vedic Bilona way from curd-cultured A2 milk, slow-cooked in traditional vessels.",
+      "Our cooking oils are extracted in wooden churners (Kachi Ghani) at low temperatures to preserve vital nutrients without chemical solvents.",
+      "All kitchen premixes, gravies, and snacks strictly skip onion and garlic, adhering 100% to Jain satvik dietary principles.",
+      "Our facility and products operate under full FSSAI certification (License No: 21520043000048)."
+    ]
+  },
+
+  cancellation: {
+    slug: "cancellation",
+    title: "Order Cancellation Policy",
+    subtitle: "Simple, flexible cancellation terms before dispatch with 100% immediate refunds.",
+    category: "Returns & Refunds",
+    lastUpdated: "November 2026",
+    badge: "1-Click Cancellation",
+    intro: "We understand that plans can change or an accidental order might be placed. JAIN'S PRAKRUTIK provides a transparent, zero-penalty cancellation policy designed for your convenience.",
+    sections: [
+      {
+        heading: "1. Cancellation Prior to Shipment Dispatch",
+        content: [
+          "You can cancel your order anytime before it has been dispatched from our Mumbai facility (typically within 12 to 24 hours of placement).",
+          "You can cancel directly by clicking 'Cancel Order' on the Track Order page (/orders) using your Order ID, or by sending a quick WhatsApp message to +91 9322222251.",
+          "Upon cancellation, 100% of your paid amount will be immediately refunded to your original payment method with zero cancellation fees."
+        ]
+      },
+      {
+        heading: "2. Cancellation After Dispatch",
+        content: [
+          "If your package has already been handed over to the courier partner (Delhivery/BlueDart) and is in transit, the shipment cannot be intercepted mid-route.",
+          "However, you can simply decline/refuse delivery when the courier delivery executive arrives at your doorstep.",
+          "Once the courier marks the parcel as 'Return to Origin (RTO)', your full refund will be processed promptly."
+        ]
+      },
+      {
+        heading: "3. Cancellation of Cash on Delivery (COD) Orders",
+        content: [
+          "You may cancel any COD order before dispatch via WhatsApp, SMS, or the online order portal without any cancellation penalty."
+        ]
+      }
+    ],
+    body: [
+      "Orders can be cancelled free of cost anytime before they are dispatched from our Mumbai fulfillment center.",
+      "Cancellations can be made directly on the Track Order page (/orders) or via WhatsApp at +91 9322222251.",
+      "For orders cancelled before shipment, a 100% refund is initiated immediately with zero cancellation fees.",
+      "If the order is already in transit, simply refuse delivery when the courier arrives, and full refund will be credited upon transit return."
+    ]
+  },
+
+  grievance: {
+    slug: "grievance",
+    title: "Grievance Redressal & Customer Protection",
+    subtitle: "In accordance with the Consumer Protection (E-Commerce) Rules, 2020.",
+    category: "Customer Support",
+    lastUpdated: "November 2026",
+    badge: "Consumer Protection Compliant",
+    intro: "In compliance with the Information Technology Act, 2000 and the Consumer Protection (E-Commerce) Rules, 2020, JAIN'S PRAKRUTIK has instituted a dedicated Grievance Redressal mechanism to resolve any consumer query, dissatisfaction, or service issue in a fair, transparent, and timely manner.",
+    sections: [
+      {
+        heading: "1. Designated Grievance Officer",
+        content: [
+          "If you have an unresolved issue regarding an order, payment, product quality, or delivery delay, you may directly contact our designated Grievance Officer:"
+        ],
+        list: [
+          "Designation: Nodal & Grievance Redressal Officer",
+          "Entity: JAIN'S PRAKRUTIK (Bright Steel & Agro Products)",
+          "Physical Office Address: Shop No. 4, Ground Floor, Near Jain Temple, Mumbai, Maharashtra 400002, India",
+          "Dedicated Email: brightsteelmumbai@yahoo.com (Subject: Attention: Grievance Officer - Order ID)",
+          "Direct Helpline: +91 9322222251",
+          "Working Hours: Monday to Saturday, 9:30 AM to 6:30 PM IST (excluding national holidays)"
+        ]
+      },
+      {
+        heading: "2. Resolution Timeframe & Escalation",
+        content: [
+          "Acknowledgement: Every formal grievance submitted will be acknowledged with a unique ticket reference number within 48 business hours.",
+          "Investigation & Resolution: The Grievance Officer will investigate your concern with the respective fulfillment, quality, or logistics department and provide a complete resolution within 30 days from the date of receipt.",
+          "Our customer support team is also available 24/7 via WhatsApp at +91 9322222251 for instant real-time assistance."
+        ]
+      }
+    ],
+    body: [
+      "In compliance with the Consumer Protection (E-Commerce) Rules, 2020, JAIN'S PRAKRUTIK maintains a dedicated Grievance Redressal Officer.",
+      "Customers can address complaints directly to our Grievance Officer via email at brightsteelmumbai@yahoo.com or by phone at +91 9322222251.",
+      "Office Address: Shop No. 4, Ground Floor, Near Jain Temple, Mumbai, Maharashtra 400002, India.",
+      "All formal grievances are acknowledged within 48 business hours and resolved within 30 days."
+    ]
+  }
 };
+
+// Aliases for seamless URL compatibility
+policies["refund"] = policies["returns"];
+policies["payments"] = policies["payment"];
+policies["authenticity"] = policies["quality"];
+policies["grievance-redressal"] = policies["grievance"];
 
 export function getCategory(slug: string) {
   return categories.find((c) => c.slug === slug || (slug === "wood-pressed-oils" && c.slug === "wood-pressed-oil"));
